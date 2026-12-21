@@ -2,7 +2,7 @@ export const siteCss = `
 body{background:linear-gradient(180deg,#2f2f2c 0,var(--bg) 360px)}
 h1{font-size:clamp(2rem,6vw,3rem);margin:.2em 0 .3em;letter-spacing:.01em}
 h2{font-size:1.35rem;margin-top:2.2rem;color:var(--accent)}
-.lede{font-size:1.2rem;font-family:var(--font-heading);font-style:italic;max-width:38rem}
+.lede{font-size:1.2rem;font-family:var(--font-heading);font-style:italic}
 .wip{display:inline-block;border:1px solid var(--accent);color:var(--accent);border-radius:999px;padding:.1rem .8rem;font-size:.9rem}
 figure{margin:1.5rem 0}
 figure img{display:block;width:100%;height:auto;border-radius:6px;border:1px solid #46453f}
@@ -14,5 +14,5 @@ figcaption{color:var(--muted);font-size:.9rem;margin-top:.4rem}
 .posts time,.meta{color:var(--muted);font-size:.9rem}
 .posts a{font-family:var(--font-heading);font-size:1.2rem}
 .cover{width:100%;height:auto;border-radius:6px}
-.post-body{max-width:40rem}
+
 `;

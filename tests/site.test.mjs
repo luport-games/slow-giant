@@ -208,3 +208,17 @@ test('no legal pages on this site; newsletter renders nothing while action is nu
   assert.ok(!exists('dist', 'privacy/index.html'));
   assert.ok(!/<form/.test(read('dist', 'index.html')));
 });
+
+test('Grundgerüst: Brotkrumen Luport / Games / The Slow Giant (Kit v10)', () => {
+  for (const f of ['index.html', 'de/index.html']) {
+    assert.ok(read('dist', f).includes('<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="https://luport.de/" target="_top">Luport</a></li><li><a href="https://games.luport.de/" target="_top">Games</a></li><li><span aria-current="page">The Slow Giant</span></li></ol></nav>'), f);
+    assert.ok(!read('dist', f).includes('site-home'), f);
+  }
+  assert.match(read('dist', 'devlog/index.html'), /<li><a href="\/slow-giant\/" target="_top">The Slow Giant<\/a><\/li><li><span aria-current="page">/);
+  assert.match(readFileSync(join(root, '.github/workflows/deploy.yml'), 'utf8'), /KIT_REF: v10/);
+});
+
+test('volle Textbreite: keine schmaleren Textspalten (Lede, Devlog-Text) als die 1048 px des Kits', () => {
+  const css = read('dist', 'index.html') + read('dist', 'devlog/index.html');
+  assert.doesNotMatch(css, /max-width:(3\d|40)rem/);
+});

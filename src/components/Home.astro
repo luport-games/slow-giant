@@ -15,7 +15,7 @@ const media = (f: string) => withBase(base, `/media/${f}`);
 const devlog = withBase(base, langPath(lang, '/devlog/'));
 const altPath = lang === 'en' ? '/de/' : '/';
 ---
-<Base lang={lang} title={t.title} description={t.description} altPath={altPath} theme={theme}>
+<Base crumbs={[{ label: 'The Slow Giant' }]} lang={lang} title={t.title} description={t.description} altPath={altPath} theme={theme}>
   <style slot="head" set:html={siteCss}></style>
   <h1>{gameName}</h1>
   <p class="lede">{coreSentence[lang]}</p>
