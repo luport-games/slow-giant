@@ -199,8 +199,8 @@ test('language switch is a plain link to the counterpart page', () => {
 test('devlog page points to the feed; footer links the central legal pages', () => {
   const en = read('dist', 'devlog/index.html');
   assert.ok(en.includes('/slow-giant/devlog/rss.xml'));
-  assert.ok(read('dist', 'index.html').includes('https://games.luport.de/impressum/'));
-  assert.ok(read('dist', 'de/index.html').includes('https://games.luport.de/de/datenschutz/'));
+  assert.ok(read('dist', 'index.html').includes('https://luport.de/impressum.html'));
+  assert.ok(read('dist', 'de/index.html').includes('https://luport.de/privacy.html'));
 });
 
 test('no legal pages on this site; newsletter renders nothing while action is null', () => {
